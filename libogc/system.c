@@ -154,7 +154,6 @@ extern void __lwp_sema_init(void);
 extern void __exi_init(void);
 extern void __si_init(void);
 extern void __irq_init(void);
-extern void __libc_init(int);
 
 extern void __realmode(void(*)(void));
 extern void __configMEM1_16MB(void);
@@ -1026,7 +1025,6 @@ void SYS_Init()
 	IRQ_Request(IRQ_PI_RSW,__RSWHandler);
 	__MaskIrq(IRQMASK(IRQ_PI_RSW));
 #endif
-	__libc_init(1);
 	__lwp_thread_startmultitasking();
 	_CPU_ISR_Restore(level);
 }
