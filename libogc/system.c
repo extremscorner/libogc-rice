@@ -914,7 +914,7 @@ s64 __SYS_GetSystemTime()
 	return now;
 }
 
-void __SYS_SetBootTime()
+void __SYS_InitTime()
 {
 	u32 gctime;
 #if defined(HW_RVL)
@@ -924,7 +924,7 @@ void __SYS_SetBootTime()
 	if(__SYS_GetRTC(&gctime)==1) {
 		if(getenv("TZ")==NULL) {
 #if defined(HW_RVL)
-			if(CONF_GetCounterBias(&bias)==0) gctime += bias;
+			if(CONF_GetCounterBias(&bias)==CONF_ERR_OK) gctime += bias;
 #else
 			gctime += SYS_GetCounterBias();
 #endif
@@ -1054,7 +1054,7 @@ void __attribute__((weak)) SYS_PreMain()
 {
 #if defined(HW_DOL)
 	__qoob_setconfig(0x06000000);
-	__SYS_SetBootTime();
+	__SYS_InitTime();
 #elif defined(HW_RVL)
 	u32 i;
 
@@ -1064,7 +1064,7 @@ void __attribute__((weak)) SYS_PreMain()
 	__IOS_InitializeSubsystems();
 	STM_RegisterEventHandler(__STMEventHandler);
 	CONF_Init();
-	__SYS_SetBootTime();
+	__SYS_InitTime();
 	WII_Initialize();
 #endif
 }
