@@ -238,6 +238,11 @@ u32 AR_GetInternalSize()
 	return __ARInternalSize;
 }
 
+u32 AR_GetExpansionSize()
+{
+	return __ARExpansionSize;
+}
+
 static __inline__ void __ARClearInterrupt()
 {
 	u16 cause;

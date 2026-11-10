@@ -252,6 +252,15 @@ u32 AR_GetInternalSize();
 
 
 /*! 
+ * \fn u32 AR_GetExpansionSize()
+ * \brief Get the size of the expansion ARAM memory
+ *
+ * \return ARAM expansion memory size
+ */
+u32 AR_GetExpansionSize();
+
+
+/*! 
  * \def AR_StartDMARead(maddr,araddr,tlen)
  * \brief Wraps the DMA read operation done by AR_StartDMA()
  */
