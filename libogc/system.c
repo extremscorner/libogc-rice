@@ -129,6 +129,12 @@ static vu16* const _dspReg = (u16*)0xCC005000;
 static vu32* const _gpioReg = (u32*)0xCD8000C0;
 
 #if defined(HW_DOL)
+	static vu32* const _diReg = (u32*)0xCC006000;
+#elif defined(HW_RVL)
+	static vu32* const _diReg = (u32*)0xCD806000;
+#endif
+
+#if defined(HW_DOL)
 void __SYS_DoHotReset(u32 reset_code) __attribute__((noreturn));
 #endif
 void __SYS_ReadROM(void *buf,u32 len,u32 offset);
@@ -1937,6 +1943,11 @@ void SYS_SetGBSMode(u16 mode)
 		write = 1;
 	}
 	__SYS_UnlockSramEx(write);
+}
+
+u8 SYS_GetBoardConfig()
+{
+	return (_diReg[9]&0xff)^0xff;
 }
 
 #if defined(HW_DOL)
