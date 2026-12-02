@@ -2,7 +2,7 @@
 
 es.c -- ETicket services
 
-Copyright (C) 2008 - 2025
+Copyright (C) 2008 - 2026
 Michael Wiedenbauer (shagkur)
 Dave Murphy (WinterMute)
 Hector Martin (marcan)
@@ -923,7 +923,7 @@ static int _ES_open_r (struct _reent *r, void *fileStruct, const char *path, int
 	{
 		u32 cnt ATTRIBUTE_ALIGN(32);
 		ES_GetNumTicketViews(file->titleID, &cnt);
-		tikview *views = (tikview *)memalign( 32, sizeof(tikview)*cnt );
+		tikview *views = (tikview *)aligned_alloc(32, sizeof(tikview)*cnt);
 		if(views == NULL)
 		{
 			return -1;
@@ -991,7 +991,7 @@ static int _ES_read_r (struct _reent *r, void *fd, char *ptr, size_t len) {
 	} else {
 		int chunk;
 		if(!file->iobuf) {
-			file->iobuf = _memalign_r(r, 32, ES_READ_BUF_SIZE);
+			file->iobuf = aligned_alloc(32, ES_READ_BUF_SIZE);
 			if(!file->iobuf) {
 				r->_errno = ENOMEM;
 				return -1;
