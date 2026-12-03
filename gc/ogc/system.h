@@ -326,17 +326,17 @@ void SYS_Init();
 void* SYS_AllocateFramebuffer(const GXRModeObj *rmode);
 
 
-void* SYS_VirtualToCached(const void *addr);
-void* SYS_VirtualToUncached(const void *addr);
-bool SYS_IsDMAAddress(const void *addr,u32 align);
+void* SYS_VirtualToCached(const void *addr) __attribute__((const));
+void* SYS_VirtualToUncached(const void *addr) __attribute__((const));
+bool SYS_IsDMAAddress(const void *addr,u32 align) __attribute__((pure));
 void SYS_ProtectRange(u32 chan,void *addr,u32 bytes,u32 cntrl);
 void SYS_StartPMC(u32 mcr0val,u32 mcr1val);
 void SYS_StopPMC();
 void SYS_ResetPMC();
 void SYS_DumpPMC();
-u32 SYS_GetBusFrequency();
-f32 SYS_GetCoreMultiplier();
-u32 SYS_GetCoreFrequency();
+u32 SYS_GetBusFrequency() __attribute__((pure));
+f32 SYS_GetCoreMultiplier() __attribute__((const));
+u32 SYS_GetCoreFrequency() __attribute__((pure));
 #if defined(HW_DOL)
 s8 SYS_GetCoreTemperature();
 s8 SYS_GetTAUCalibration();
@@ -417,8 +417,8 @@ void SYS_SetWirelessID(u32 chan,u16 id);
 u16 SYS_GetGBSMode();
 void SYS_SetGBSMode(u16 mode);
 
-u8 SYS_GetBoardConfig();
-u32 SYS_GetConsoleType();
+u8 SYS_GetBoardConfig() __attribute__((const));
+u32 SYS_GetConsoleType() __attribute__((pure));
 u16 SYS_GetFontEncoding();
 u16 SYS_SetFontEncoding(u16 enc);
 u32 SYS_InitFont(sys_fontheader *font_data);
@@ -438,17 +438,17 @@ void SYS_SetArena1Hi(void *newHi);
 u32 SYS_GetArena1Size();
 void* SYS_AllocArenaMem1Lo(u32 size,u32 align);
 void* SYS_AllocArenaMem1Hi(u32 size,u32 align);
-u32 SYS_GetPhysicalMem1Size();
-u32 SYS_GetSimulatedMem1Size();
+u32 SYS_GetPhysicalMem1Size() __attribute__((pure));
+u32 SYS_GetSimulatedMem1Size() __attribute__((pure));
 
 resetcallback SYS_SetResetCallback(resetcallback cb);
 
 u32 SYS_ResetButtonDown();
 
 #if defined(HW_DOL)
-u32 SYS_GetFlipperRevision();
+u32 SYS_GetFlipperRevision() __attribute__((const));
 #elif defined(HW_RVL)
-u32 SYS_GetHollywoodRevision();
+u32 SYS_GetHollywoodRevision() __attribute__((pure));
 
 void* SYS_GetArena2Lo();
 void SYS_SetArena2Lo(void *newLo);
@@ -457,8 +457,8 @@ void SYS_SetArena2Hi(void *newHi);
 u32 SYS_GetArena2Size();
 void* SYS_AllocArenaMem2Lo(u32 size,u32 align);
 void* SYS_AllocArenaMem2Hi(u32 size,u32 align);
-u32 SYS_GetPhysicalMem2Size();
-u32 SYS_GetSimulatedMem2Size();
+u32 SYS_GetPhysicalMem2Size() __attribute__((pure));
+u32 SYS_GetSimulatedMem2Size() __attribute__((pure));
 
 powercallback SYS_SetPowerCallback(powercallback cb);
 
