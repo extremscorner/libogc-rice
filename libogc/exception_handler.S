@@ -92,4 +92,6 @@ default_exceptionhandler:
 	stmw		r13,GPR13_OFFSET(sp)
 
 	mr			r3,sp
+	mfdsisr		r4
+	mfdar		r5
 	b			c_default_exceptionhandler
