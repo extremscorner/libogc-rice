@@ -579,6 +579,8 @@ u32 __lwp_thread_init(lwp_cntrl *thethread,void *stack_area,u32 stack_size,u32 p
 
 void __lwp_thread_close(lwp_cntrl *thethread)
 {
+	__lwp_objmgr_close(thethread->object.information,&thethread->object);
+
 	__lwp_thread_setstate(thethread,LWP_STATES_TRANSIENT);
 	
 	if(!__lwp_threadqueue_extractproxy(thethread)) {
@@ -591,8 +593,6 @@ void __lwp_thread_close(lwp_cntrl *thethread)
 	__libc_delete_hook(_thr_executing,thethread);
 
 	__lwp_stack_free(thethread);
-
-	__lwp_objmgr_close(thethread->object.information,&thethread->object);
 	__lwp_objmgr_free(thethread->object.information,&thethread->object);
 }
 
