@@ -560,6 +560,51 @@ ps_guMtxReflect:
 	psq_st		fr4,40(r3),0,0
 	blr
 
+	.section	.text.ps_guMtxQuat,"ax",@progbits
+	.globl	ps_guMtxQuat
+ps_guMtxQuat:
+	psq_l		fr4,0(r4),0,0
+	psq_l		fr5,8(r4),0,0
+	ps_mul		fr6,fr4,fr4
+	lfs			fr1,Unit01+4@sdarel(r13)
+	ps_merge10	fr9,fr4,fr4
+	fsubs		fr0,fr1,fr1
+	ps_madd		fr8,fr5,fr5,fr6
+	ps_muls1	fr10,fr5,fr5
+	fadds		fr2,fr1,fr1
+	psq_st		fr0,12(r3),1,0
+	ps_sum0		fr3,fr8,fr8,fr8
+	ps_mul		fr7,fr5,fr5
+	psq_st		fr0,44(r3),1,0
+	ps_madd		fr12,fr4,fr9,fr10
+	fres		fr13,fr3
+	ps_nmsub	fr3,fr3,fr13,fr2
+	ps_muls1	fr11,fr9,fr5
+	ps_msub		fr10,fr4,fr9,fr10
+	ps_mul		fr3,fr13,fr3
+	ps_madds0	fr9,fr4,fr5,fr11
+	ps_sum1		fr8,fr7,fr8,fr6
+	fmuls		fr3,fr3,fr2
+	ps_nmsub	fr11,fr11,fr2,fr9
+	ps_sum0		fr6,fr6,fr6,fr6
+	ps_mul		fr9,fr9,fr3
+	ps_mul		fr11,fr11,fr3
+	ps_nmsub	fr8,fr8,fr3,fr1
+	ps_mul		fr12,fr12,fr3
+	psq_st		fr9,8(r3),1,0
+	ps_mul		fr10,fr10,fr3
+	ps_merge10	fr7,fr11,fr0
+	ps_merge00	fr5,fr12,fr8
+	ps_merge10	fr4,fr8,fr10
+	ps_merge01	fr13,fr11,fr9
+	psq_st		fr7,24(r3),0,0
+	ps_nmsub	fr6,fr6,fr3,fr1
+	psq_st		fr5,16(r3),0,0
+	psq_st		fr6,40(r3),1,0
+	psq_st		fr4,0(r3),0,0
+	psq_st		fr13,32(r3),0,0
+	blr
+
 	.section	.text.ps_guVecAdd,"ax",@progbits
 	.globl	ps_guVecAdd
 	//r3 = v1,r4 = v2,r5 = dst
@@ -710,8 +755,8 @@ ps_guVecMultiplySR:
     psq_st		fr13,8(r5),1,0      // store Z
 	blr
 
-	.section	.text.ps_quQuatScale,"ax",@progbits
-	.globl	ps_quQuatScale
+	.section	.text.ps_guQuatScale,"ax",@progbits
+	.globl	ps_guQuatScale
 	//r3 = q,r4 = r, fr1 = scale
 ps_guQuatScale:
 	psq_l		fr0,0(r3),0,0
